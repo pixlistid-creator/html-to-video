@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML to Video Studio 4K</title>
+<style>
+:root{--bg:#101a2a;--panel:#19283c;--panel2:#20334b;--line:#344c68;--txt:#edf5ff;--muted:#a3b4ca;--blue:#259ce8;--cyan:#38d4c4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#14233a,#0b1422 65%);font:14px Inter,system-ui,Arial;color:var(--txt)}
+header{height:66px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:#0b1524;border-bottom:1px solid #2b405a}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.07em}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#35d6c4,#3999ef);display:grid;place-items:center;color:#071521;font-size:19px}
+.tag{font-size:11px;color:#9deee4;border:1px solid #286d70;background:#12383d;padding:6px 10px;border-radius:20px}
+main{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(340px,.92fr) minmax(440px,1.35fr);gap:17px}
+.panel{background:linear-gradient(160deg,#1a2a40,#152337);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 12px 35px #0003;min-width:0}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:12px;letter-spacing:.12em;color:#b9cce2;text-transform:uppercase;margin:0 0 13px}.muted{color:var(--muted);font-size:12px;margin:0 0 14px}
+.editorbar{display:flex;align-items:center;justify-content:space-between;margin:13px 0 8px}.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#f06f76}.dots i:nth-child(2){background:#f3c65e}.dots i:nth-child(3){background:#51d59b}
+textarea{width:100%;height:440px;resize:vertical;background:#0a1422;color:#d9e8fb;border:1px solid #304862;border-radius:10px;padding:14px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;tab-size:2}textarea:focus{border-color:#399fe7}
+button,select,input{font:inherit}button{border:1px solid #47617d;background:#253c56;color:#f1f7ff;border-radius:9px;padding:9px 12px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.15)}button.primary{border:0;background:linear-gradient(110deg,#218fe0,#28b6c8)}button.green{background:#12443f;border-color:#287c70;color:#9af3dc}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row.spread{justify-content:space-between}
+.preview{background:#08111d;border:1px solid #314a66;border-radius:12px;padding:10px}.previewhead{display:flex;justify-content:space-between;color:#a8bad0;font-size:11px;margin:0 2px 9px}
+iframe{width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:7px;background:#090d16;display:block}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:#b8c8dc;font-weight:700}
+select{width:100%;background:#0d1a2a;color:#edf5ff;border:1px solid #38516c;border-radius:8px;padding:9px}
+.field.full{grid-column:1/-1}
+hr{border:0;border-top:1px solid #34485f;margin:16px 0}
+.status{background:#0d1928;border:1px solid #30465f;border-radius:9px;padding:10px;color:#c1d1e4;font-size:12px;min-height:39px}
+.progress{height:7px;background:#30435b;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#269ce8,#38d4c4)}
+.small{font-size:11px;line-height:1.5;color:#9fb2ca}.tip{padding:10px;border-radius:9px;background:#112b3b;border:1px solid #28536a;color:#bce9f1;font-size:11px;line-height:1.5}
+@media(max-width:980px){main{grid-template-columns:1fr;padding:12px}textarea{height:300px}header{padding:0 14px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">▶</div><div>HTML TO VIDEO <span style="color:#52d7ca">STUDIO</span></div></div><span class="tag">4K UHD • HTML RENDERER</span></header>
+<main>
+<section class="panel">
+ <h1>HTML Code Editor</h1><p class="muted">Tempel kode HTML, CSS, dan JavaScript animasi yang ingin diubah menjadi video.</p>
+ <div class="row spread"><h2 style="margin:0">Source code</h2><div class="dots"><i></i><i></i><i></i></div></div>
+ <div class="editorbar"><span class="small">index.html · editable</span><div class="row"><button id="sampleBtn">Load sample</button><button id="clearBtn">Clear</button></div></div>
+ <textarea id="code" spellcheck="false" aria-label="HTML source code"></textarea>
+ <div class="row" style="margin-top:10px"><button class="primary" id="updateBtn">↻ Update preview</button><button id="openPreviewBtn">↗ Open preview window</button></div>
+ <hr><h2>Alur kerja</h2>
+ <div class="tip"><b>1.</b> Tempel HTML → <b>2.</b> Update preview → <b>3.</b> Buka preview window → <b>4.</b> Klik Start capture dan pilih tab/window preview saat diminta → <b>5.</b> Tunggu durasi selesai → download video.</div>
+</section>
+<section class="panel">
+ <h1>Video Preview & Export</h1><p class="muted">Pratinjau kode HTML dan atur spesifikasi video keluaran.</p>
+ <div class="preview">
+  <div class="previewhead"><span>LIVE HTML PREVIEW</span><span id="dimLabel">3840 × 2160 · 16:9</span></div>
+  <iframe id="preview" sandbox="allow-scripts allow-same-origin" title="HTML animation preview"></iframe>
+ </div>
+ <div class="controls">
+  <div class="field"><label>VIDEO DURATION</label><select id="duration"><option>5</option><option selected>10</option><option>15</option><option>30</option><option>60</option></select></div>
+  <div class="field"><label>RESOLUTION</label><select id="resolution"><option value="1920x1080">FHD 1080p</option><option value="2560x1440">QHD 1440p</option><option value="3840x2160" selected>4K UHD 3840×2160</option></select></div>
+  <div class="field"><label>ASPECT RATIO</label><select id="ratio"><option value="16:9" selected>16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select></div>
+  <div class="field"><label>FRAME RATE</label><select id="fps"><option>24</option><option>30</option><option selected>60</option></select></div>
+  <div class="field"><label>TRANSPARENT BACKGROUND</label><select id="transparent"><option value="no" selected>No</option><option value="yes">Yes (if source supports it)</option></select></div>
+  <div class="field"><label>VIDEO FORMAT</label><select id="format"><option value="mp4" selected>.mp4 · H.264</option><option value="webm">.webm · VP9</option></select></div>
+  <div class="field full"><label>OUTPUT FILE NAME</label><input id="filename" value="html-motion-graphic-4k" style="background:#0d1a2a;color:white;border:1px solid #38516c;border-radius:8px;padding:9px"></div>
+ </div>
+ <hr>
+ <div class="row spread"><h2 style="margin:0">Render controls</h2><span class="small" id="frameInfo">600 frames · 60 FPS</span></div>
+ <div class="row" style="margin-top:12px">
+  <button class="primary" id="captureBtn">● Start capture & render</button><button id="stopBtn" disabled>Stop capture</button>
+ </div>
+ <div class="progress"><span id="progress"></span></div>
+ <div class="status" id="status">Ready. Masukkan HTML lalu update preview.</div>
+ <div class="row" style="margin-top:10px"><button class="green" id="downloadBtn" disabled>↓ Download video</button><button id="downloadHtmlBtn">↓ Download HTML source</button></div>
+ <hr>
+ <h2>Output details</h2>
+ <div class="controls" style="margin-top:0">
+  <div class="field"><label>OUTPUT DIMENSION</label><div class="status" id="outDim">3840 × 2160</div></div>
+  <div class="field"><label>TOTAL FRAMES</label><div class="status" id="outFrames">600</div></div>
+  <div class="field"><label>VIDEO CODEC</label><div class="status" id="outCodec">H.264 / MP4</div></div>
+  <div class="field"><label>AUDIO</label><div class="status">Not captured</div></div>
+ </div>
+ <p class="small" style="margin-top:12px">Perekaman dilakukan melalui fitur screen/window capture browser. Pilih jendela preview yang sudah dibuka (bukan jendela editor) agar hasil tidak menampilkan panel aplikasi. Browser meminta izin capture secara manual. MP4 dikonversi dengan FFmpeg.wasm dari WebM; proses 4K 60 FPS dapat sangat berat dan memerlukan internet/RAM besar.</p>
+</section>
+</main>
+<script>
+const sample=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:radial-gradient(circle at 25% 25%,#6337a8,#111a3a 55%,#071c2a);font-family:Arial,sans-serif;color:white}
+.scene{position:relative;width:100vw;height:100vh;display:grid;place-items:center;overflow:hidden}
+.orb{position:absolute;width:46vmin;height:46vmin;border-radius:50%;background:linear-gradient(135deg,#ff8b91,#a77cff 50%,#35dfcf);filter:blur(1px);opacity:.9;animation:float 5s ease-in-out infinite alternate}
+.ring{position:absolute;width:65vmin;height:65vmin;border:2px solid #ffffff66;border-radius:50%;animation:spin 18s linear infinite}
+.ring:after{content:'';position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;left:10%;top:15%;box-shadow:0 0 25px #fff}
+.copy{position:relative;text-align:center;z-index:2;text-shadow:0 4px 30px #090b26}
+.kicker{letter-spacing:.45em;font-size:clamp(10px,1.5vw,20px);color:#b8fff3}
+h1{font-size:clamp(38px,8vw,120px);margin:18px 0;font-weight:900;letter-spacing:-.06em}
+p{font-size:clamp(12px,1.7vw,24px);letter-spacing:.18em;color:#d6e8ff}
+@keyframes float{to{transform:translate(8vw,-4vh) scale(1.12);border-radius:42% 58% 64% 36%/44% 38% 62% 56%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></head><body><main class="scene"><div class="orb"></div><div class="ring"></div><div class="copy"><div class="kicker">MOTION DESIGN / 2026</div><h1>ABSTRACT<br>FLOW</h1><p>COLOR • FORM • MOVEMENT</p></div></main></body></html>`;
+const $=id=>document.getElementById(id);let previewWindow=null,recordStream=null,recorder=null,chunks=[],resultBlob=null,captureTimer=null,ffmpeg=null;
+function getDims(){let [w,h]=$('resolution').value.split('x').map(Number),r=$('ratio').value;if(r==='9:16')h=Math.round(w*16/9);else if(r==='1:1')h=w;else h=Math.round(w*9/16);return [w,h]}
+function refreshInfo(){let [w,h]=getDims(),d=+$('duration').value,f=+$('fps').value;$('dimLabel').textContent=`${w} × ${h} · ${$('ratio').value}`;$('outDim').textContent=`${w} × ${h}`;$('outFrames').textContent=d*f;$('frameInfo').textContent=`${d*f} frames · ${f} FPS`;$('outCodec').textContent=$('format').value==='mp4'?'H.264 / MP4':'VP9 / WebM'}
+function source(){return $('code').value}
+function updatePreview(){let doc=source();$('preview').srcdoc=doc;$('status').textContent='Preview diperbarui.';if(previewWindow&&!previewWindow.closed){previewWindow.document.open();previewWindow.document.write(doc);previewWindow.document.close();}}
+function openPreview(){let blob=new Blob([source()],{type:'text/html'}),url=URL.createObjectURL(blob);previewWindow=window.open(url,'htmlVideoPreview');if(!previewWindow){$('status').textContent='Popup diblokir. Izinkan popup untuk situs ini, lalu coba lagi.';return;}$('status').textContent='Jendela preview dibuka. Biarkan terbuka saat capture.';}
+$('sampleBtn').onclick=()=>{$('code').value=sample;updatePreview()};$('clearBtn').onclick=()=>{$('code').value='';updatePreview()};$('updateBtn').onclick=updatePreview;$('openPreviewBtn').onclick=openPreview;
+['duration','resolution','ratio','fps','format'].forEach(id=>$(id).addEventListener('change',refreshInfo));
+$('downloadHtmlBtn').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([source()],{type:'text/html'}));a.href=u;a.download='motion-source.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function convertMp4(webm){$('status').textContent='Memuat FFmpeg encoder… (perlu internet)';const {FFmpeg}=await import('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');const {toBlobURL}=await import('https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js');if(!ffmpeg){ffmpeg=new FFmpeg();await ffmpeg.load({coreURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL('https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm','application/wasm')});}await ffmpeg.writeFile('input.webm',new Uint8Array(await webm.arrayBuffer()));let f=+$('fps').value;await ffmpeg.exec(['-i','input.webm','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-r',String(f),'-movflags','+faststart','-an','output.mp4']);let data=await ffmpeg.readFile('output.mp4');return new Blob([data.buffer],{type:'video/mp4'});}
+$('captureBtn').onclick=async()=>{
+ if(!navigator.mediaDevices?.getDisplayMedia){$('status').textContent='Browser ini belum mendukung tab/window capture. Gunakan Chrome atau Edge desktop terbaru.';return}
+ try{
+  if(!previewWindow||previewWindow.closed)openPreview();
+  $('status').textContent='Pilih jendela/tab preview pada dialog browser, lalu klik Share.';
+  recordStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:+$('fps').value,max:+$('fps').value}},audio:false});
+  let track=recordStream.getVideoTracks()[0];track.onended=()=>{if(recorder&&recorder.state==='recording')stopRecording(true)};
+  let mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';chunks=[];recorder=new MediaRecorder(recordStream,{mimeType:mime,videoBitsPerSecond:Math.min(80000000,Math.max(12000000,getDims()[0]*getDims()[1]*+$('fps').value*.06))});
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=async()=>{recordStream?.getTracks().forEach(t=>t.stop());let raw=new Blob(chunks,{type:'video/webm'});try{if($('format').value==='mp4'){resultBlob=await convertMp4(raw)}else resultBlob=raw;$('downloadBtn').disabled=false;$('progress').style.width='100%';$('status').textContent=`Selesai! Video siap diunduh · ${(resultBlob.size/1048576).toFixed(1)} MB`;}catch(e){resultBlob=raw;$('downloadBtn').disabled=false;$('status').textContent='Konversi MP4 gagal: '+e.message+'. File WebM mentah tetap bisa diunduh dengan tombol Download.';$('downloadBtn').textContent='↓ Download WebM fallback';}};
+  recorder.start(250);$('captureBtn').disabled=true;$('stopBtn').disabled=false;resultBlob=null;$('downloadBtn').disabled=true;
+  let duration=+$('duration').value,started=Date.now();$('status').textContent=`Merekam preview… 0 / ${duration} detik`;
+  captureTimer=setInterval(()=>{let elapsed=(Date.now()-started)/1000;$('progress').style.width=Math.min(100,elapsed/duration*100)+'%';$('status').textContent=`Merekam preview… ${Math.min(duration,elapsed).toFixed(1)} / ${duration} detik`;if(elapsed>=duration)stopRecording(false)},100);
+ }catch(e){$('status').textContent='Capture tidak dimulai: '+e.message;}
+};
+function stopRecording(fromTrack){clearInterval(captureTimer);captureTimer=null;if(recorder&&recorder.state==='recording')recorder.stop();$('stopBtn').disabled=true;$('captureBtn').disabled=false;if(!fromTrack)$('status').textContent='Perekaman selesai. Menyiapkan file…';}
+$('stopBtn').onclick=()=>stopRecording(false);
+$('downloadBtn').onclick=()=>{if(!resultBlob)return;let a=document.createElement('a'),u=URL.createObjectURL(resultBlob),name=($('filename').value||'html-motion-video').replace(/[^a-z0-9_-]/gi,'-');a.href=u;a.download=name+(resultBlob.type==='video/mp4'?'.mp4':'.webm');a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+$('code').value=sample;refreshInfo();updatePreview();
+</script></body></html>
